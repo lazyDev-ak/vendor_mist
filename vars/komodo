@@ -1,0 +1,29 @@
+# Pixel 9 Pro XL
+
+# Usage: ${device_repos[@]}
+device_repos=(
+  device/google/gs-common
+  device/google/zumapro
+  device/google/caimito
+)
+
+# Updated semi-manually via pixel/update-any-var.sh
+
+readonly build_id="BP3A.250905.014"
+
+# Updated automatically via pixel/update-device-vars.sh
+
+readonly prev_aosp_tag="aml_tz6_351400020"
+readonly aosp_tag="unknown"
+
+readonly build_number="13873947"
+
+readonly image_url="https://dl.google.com/dl/android/aosp/komodo-bp3a.250905.014-factory-70326f21.zip"
+readonly image_sha256="70326f212f0be8a0572803da3edaa00c3e23ccc0d424c168a1991e3195a888f5"
+
+readonly flash_url="https://flash.android.com/build/13873947?target=komodo-user&signed"
+
+readonly ota_url="https://dl.google.com/dl/android/aosp/komodo-ota-bp3a.250905.014-8cae8ec5.zip"
+readonly ota_sha256="8cae8ec5dcb327566022708a7f87fbf685e1d46cc49592b7fa8345be5e40e110"
+
+readonly security_patch="unknown"
