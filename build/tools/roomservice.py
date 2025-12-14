@@ -201,21 +201,16 @@ def add_to_manifest(repositories):
         repo_remote = repository.get("remote")
         repo_name_raw = repo_name
 
-        # Decide project name and remote correctly
-        if repo_remote:
-            # Explicit remote → repo_name must already be correct
+        # Determine project name
+        if "/" in repo_name_raw:
+            # Fully qualified repo (Org/Repo)
             project_name = repo_name_raw
-            project_remote = repo_remote
         else:
-            # No remote specified
-            if "/" in repo_name_raw:
-                # Fully-qualified repo (Org/Repo)
-                project_name = repo_name_raw
-                project_remote = "github"
-            else:
-                # Short name → assume MistOS-Devices
-                project_name = f"MistOS-Devices/{repo_name_raw}"
-                project_remote = "github"
+            # Short repo name → assume MistOS-Devices
+            project_name = f"MistOS-Devices/{repo_name_raw}"
+
+        # Determine remote
+        project_remote = repo_remote if repo_remote else "github"
 
         project_attrib = {
             "path": repo_target,
@@ -228,17 +223,18 @@ def add_to_manifest(repositories):
 
         project = ElementTree.Element("project", attrib=project_attrib)
 
-        # Special handling for aosp-* remotes
+        # aosp remotes special case
         if repo_remote and repo_remote.startswith("aosp-"):
             project.attrib["clone-depth"] = "1"
             project.attrib.pop("revision", None)
 
-        # Drop revision if same as default
+        # Drop default revision
         if project.attrib.get("revision") == get_default_revision():
             project.attrib.pop("revision", None)
 
-        print("Adding dependency: %s -> %s" % (project.attrib["name"], project.attrib["path"]))
+        print("Adding dependency:", project.attrib["name"], "->", project.attrib["path"])
         lm.append(project)
+
 
     indent(lm, 0)
     raw_xml = ElementTree.tostring(lm).decode()
